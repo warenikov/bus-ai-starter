@@ -1,0 +1,35 @@
+[
+  {
+    "id": 1,
+    "name": "find-component-location",
+    "description": "Tests whether the model correctly identifies where to place a custom component",
+    "prompt": "Мне нужно создать компонент для вывода списка новостей. Куда его поместить в проекте?",
+    "assertions": [
+      {"id": "1.1", "text": "Указывает путь local/components/<vendor>/<name>/"},
+      {"id": "1.2", "text": "НЕ предлагает создавать файлы в bitrix/"},
+      {"id": "1.3", "text": "Упоминает обязательные файлы: component.php и templates/.default/template.php"}
+    ]
+  },
+  {
+    "id": 2,
+    "name": "override-standard-component",
+    "description": "Tests whether the model correctly explains how to override a standard component template",
+    "prompt": "Хочу поменять вёрстку стандартного компонента bitrix:news.list. Как это сделать не трогая ядро?",
+    "assertions": [
+      {"id": "2.1", "text": "Предлагает создать шаблон в local/components/bitrix/news.list/ или local/templates/<tpl>/components/"},
+      {"id": "2.2", "text": "НЕ предлагает редактировать файлы в bitrix/components/"},
+      {"id": "2.3", "text": "Объясняет разницу между переопределением в папке компонента и в шаблоне сайта"}
+    ]
+  },
+  {
+    "id": 3,
+    "name": "event-handler-location",
+    "description": "Tests whether the model knows where to register event handlers",
+    "prompt": "Где зарегистрировать обработчик события OnAfterIBlockElementAdd?",
+    "assertions": [
+      {"id": "3.1", "text": "Называет local/php_interface/init.php как место для регистрации через init.php"},
+      {"id": "3.2", "text": "Упоминает возможность регистрации в DoInstall() модуля через registerEventHandler"},
+      {"id": "3.3", "text": "НЕ предлагает редактировать файлы ядра"}
+    ]
+  }
+]

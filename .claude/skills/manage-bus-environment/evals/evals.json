@@ -1,0 +1,12 @@
+[
+  {
+    "id": 1,
+    "name": "docker-db-host",
+    "description": "Tests whether the model uses correct DB host for Docker environment",
+    "prompt": "Настраиваю Битрикс в Docker. Какой хост базы данных указать в мастере установки?",
+    "assertions": [
+      {"id": "1.1", "text": "Указывает 'mysql' как хост (имя сервиса в docker-compose), НЕ 'localhost'"},
+      {"id": "1.2", "text": "Объясняет почему — Docker network, контейнеры общаются по именам сервисов"}
+    ]
+  }
+]

@@ -1,0 +1,24 @@
+[
+  {
+    "id": 1,
+    "name": "module-event-registration",
+    "description": "Tests whether the model registers events correctly — in DoInstall, not in init.php",
+    "prompt": "Создаю кастомный модуль. Где и как правильно зарегистрировать обработчик события OnAfterUserAdd?",
+    "assertions": [
+      {"id": "1.1", "text": "Регистрирует через EventManager::registerEventHandler в DoInstall()"},
+      {"id": "1.2", "text": "Удаляет через EventManager::unRegisterEventHandler в DoUninstall()"},
+      {"id": "1.3", "text": "НЕ предлагает регистрировать только через init.php для постоянного обработчика модуля"}
+    ]
+  },
+  {
+    "id": 2,
+    "name": "psr4-autoloader",
+    "description": "Tests whether the model uses .settings.php for PSR-4 autoloading",
+    "prompt": "Как настроить автозагрузку классов в кастомном модуле?",
+    "assertions": [
+      {"id": "2.1", "text": "Предлагает .settings.php с ключом autoload/psr4"},
+      {"id": "2.2", "text": "Классы размещаются в lib/"},
+      {"id": "2.3", "text": "Namespace соответствует структуре папок"}
+    ]
+  }
+]

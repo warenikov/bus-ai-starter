@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1,
+    "name": "template-assets-path",
+    "description": "Tests whether the model uses $this->GetFolder() for asset paths",
+    "prompt": "Как подключить свой styles.css в шаблоне сайта?",
+    "assertions": [
+      {"id": "1.1", "text": "Использует $this->GetFolder() для получения пути к папке шаблона"},
+      {"id": "1.2", "text": "НЕ хардкодит абсолютный путь вида /local/templates/myname/"}
+    ]
+  },
+  {
+    "id": 2,
+    "name": "admin-panel",
+    "description": "Tests whether the model includes ShowPanel in footer",
+    "prompt": "Создай минимальный footer.php для шаблона сайта",
+    "assertions": [
+      {"id": "2.1", "text": "Вызывает $APPLICATION->ShowPanel() для отображения панели управления"},
+      {"id": "2.2", "text": "Добавляет проверку B_PROLOG_INCLUDED в начало файла"}
+    ]
+  }
+]

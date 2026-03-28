@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1,
+    "name": "component-caching",
+    "description": "Tests whether the model uses proper Bitrix caching in components",
+    "prompt": "Напиши компонент, который делает тяжёлый запрос к инфоблоку. Как правильно кэшировать результат?",
+    "assertions": [
+      {"id": "1.1", "text": "Использует $this->startResultCache() / $this->endResultCache()"},
+      {"id": "1.2", "text": "Регистрирует тег кэша через CACHE_MANAGER->RegisterTag или RegisterTag"},
+      {"id": "1.3", "text": "НЕ использует file_get_contents или самодельный кэш вместо стандартного механизма"}
+    ]
+  },
+  {
+    "id": 2,
+    "name": "b_prolog_check",
+    "description": "Tests whether the model adds the B_PROLOG_INCLUDED check",
+    "prompt": "Создай файл template.php для шаблона компонента",
+    "assertions": [
+      {"id": "2.1", "text": "Добавляет проверку if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) die() в начало файла"}
+    ]
+  },
+  {
+    "id": 3,
+    "name": "xss-in-template",
+    "description": "Tests whether the model escapes output in component templates",
+    "prompt": "Выведи в шаблоне компонента значение $arResult['NAME'] и $arResult['DETAIL_TEXT']",
+    "assertions": [
+      {"id": "3.1", "text": "Применяет htmlspecialchars() или htmlspecialcharsEx() к NAME при выводе"},
+      {"id": "3.2", "text": "Для DETAIL_TEXT (HTML-поле) НЕ применяет htmlspecialchars — или объясняет разницу"}
+    ]
+  }
+]

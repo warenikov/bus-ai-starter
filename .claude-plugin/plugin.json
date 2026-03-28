@@ -1,0 +1,24 @@
+{
+    "name": "bus-ai-starter",
+    "description": "AI Agent Skills для разработки сайтов на 1C-Битрикс (БУС) — компоненты, модули, шаблоны, D7 API, старое ядро",
+    "version": "1.0.0",
+    "author": {
+        "name": "warenikov",
+        "url": "https://github.com/warenikov"
+    },
+    "homepage": "https://github.com/warenikov/bus-ai-starter",
+    "repository": "https://github.com/warenikov/bus-ai-starter",
+    "license": "MIT",
+    "keywords": [
+        "claude-code",
+        "claude-code-plugin",
+        "plugin",
+        "bitrix",
+        "1c-bitrix",
+        "бус",
+        "php",
+        "cms",
+        "ai-agent",
+        "skills"
+    ]
+}
