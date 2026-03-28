@@ -1,30 +1,34 @@
 ---
 name: develop-bus-module
-description: Develop custom 1C-Bitrix modules — create module structure, install/uninstall handlers, D7 classes, admin options page. Use when creating a new custom module.
+description: Develop custom 1C-Bitrix modules — module structure, install/uninstall, D7 classes, admin options page, event registration. Use when creating a new custom module in local/modules/.
 ---
 
 # Develop БУС Module
 
-## Quick Reference
-
-- Module location: `local/modules/<vendor>.<module>/`
-- Full docs: `instructions/bitrix/modules.md`
-
-## Minimal Module Structure
+## Module location
 
 ```
 local/modules/myvendor.mymodule/
 ├── install/
-│   ├── index.php      ← install/uninstall class
+│   ├── index.php           — DoInstall / DoUninstall
 │   └── db/mysql/
 │       ├── install.sql
 │       └── uninstall.sql
-├── lib/               ← D7 classes (auto-loaded)
-├── include.php        ← runs on Loader::includeModule()
-└── .settings.php      ← PSR-4 autoloader config
+├── lib/                    — D7 classes (PSR-4 auto-loaded)
+├── include.php             — runs on Loader::includeModule()
+└── .settings.php           — autoloader config
 ```
 
-## install/index.php Skeleton
+## .settings.php — PSR-4 autoloader
+
+```php
+<?php
+return [
+    'autoload' => ['value' => ['psr4' => ['MyVendor\\MyModule\\' => 'lib/']]],
+];
+```
+
+## install/index.php skeleton
 
 ```php
 <?php
@@ -33,10 +37,10 @@ use Bitrix\Main\EventManager;
 
 class myvendor_mymodule extends CModule
 {
-    public $MODULE_ID = 'myvendor.mymodule';
-    public $MODULE_VERSION = '1.0.0';
+    public $MODULE_ID          = 'myvendor.mymodule';
+    public $MODULE_VERSION     = '1.0.0';
     public $MODULE_VERSION_DATE = '2024-01-01 00:00:00';
-    public $MODULE_NAME = 'My Module';
+    public $MODULE_NAME        = 'My Module';
 
     public function DoInstall(): bool
     {
@@ -84,30 +88,15 @@ class myvendor_mymodule extends CModule
 }
 ```
 
-## .settings.php — PSR-4 autoloader
-
-```php
-<?php
-return [
-    'autoload' => [
-        'value' => [
-            'psr4' => ['MyVendor\\MyModule\\' => 'lib/'],
-        ],
-    ],
-];
-```
-
-## include.php
-
-```php
-<?php
-// Nothing required here if using .settings.php for autoloading
-// Use for runtime initialization if needed
-```
-
 ## Using the module
 
 ```php
 \Bitrix\Main\Loader::includeModule('myvendor.mymodule');
 $result = \MyVendor\MyModule\MyEntityTable::getList([...]);
 ```
+
+## Details
+
+- [DataManager (ORM table class)](./orm-table.md)
+- [Admin options page (options.php)](./options.md)
+- Full reference: `instructions/bitrix/modules.md`

@@ -3,31 +3,12 @@ name: develop-bus-component
 description: Develop 1C-Bitrix components — create custom components, override standard component templates, work with caching and AJAX. Use when creating or modifying any Bitrix component.
 ---
 
-# Develop БУС Components
+# Develop БУС Component
 
-## Quick Reference
+## Minimal custom component
 
-- Custom components → `local/components/<vendor>/<name>/`
-- Override standard template → `local/components/bitrix/<name>/templates/<tpl>/`
-- Override in site template → `local/templates/<tpl>/components/bitrix/<name>/`
-- Full docs: `instructions/bitrix/components.md`
-
-## Creating a Custom Component
-
-### 1. Minimal structure
-```
-local/components/myvendor/mycomponent/
-├── component.php
-├── .parameters.php
-├── .description.php
-└── templates/
-    └── .default/
-        └── template.php
-```
-
-### 2. component.php (OOP style)
 ```php
-<?php
+// local/components/myvendor/myname/component.php
 if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) die();
 
 class MyVendorMyComponent extends CBitrixComponent
@@ -56,46 +37,54 @@ class MyVendorMyComponent extends CBitrixComponent
 }
 
 $component = new MyVendorMyComponent();
-$component->initComponent('myvendor:mycomponent');
+$component->initComponent('myvendor:myname');
 $component->executeComponent();
 ```
 
-### 3. templates/.default/template.php
 ```php
-<?php if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) die(); ?>
-<?php foreach ($arResult['ITEMS'] as $item): ?>
+// templates/.default/template.php
+if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) die();
+foreach ($arResult['ITEMS'] as $item): ?>
     <div><?= htmlspecialchars($item['NAME']) ?></div>
-<?php endforeach; ?>
+<?php endforeach;
 ```
 
-### 4. Include in page
 ```php
-$APPLICATION->IncludeComponent('myvendor:mycomponent', '.default', [
+// Include on page
+$APPLICATION->IncludeComponent('myvendor:myname', '.default', [
     'IBLOCK_ID'  => 5,
     'CACHE_TYPE' => 'A',
     'CACHE_TIME' => 3600,
 ]);
 ```
 
-## Overriding Standard Component Template
+## Override standard component template
 
-```bash
-# Create override directory
-mkdir -p local/components/bitrix/news.list/templates/.default/
-# Copy original template and modify
-cp bitrix/components/bitrix/news.list/templates/.default/template.php \
-   local/components/bitrix/news.list/templates/.default/template.php
+```
+local/components/bitrix/news.list/templates/.default/template.php
+```
+Copy original from `bitrix/components/bitrix/news.list/templates/.default/template.php` and edit.
+
+Or inside a site template:
+```
+local/templates/<site_tpl>/components/bitrix/news.list/.default/template.php
 ```
 
-## Caching Best Practices
+## Caching with tag invalidation
 
 ```php
-// Standard cache with tag invalidation
 if ($this->startResultCache()) {
     \Bitrix\Main\Loader::includeModule('iblock');
-    // ... load data ...
     $GLOBALS['CACHE_MANAGER']->RegisterTag('iblock_id_' . $this->arParams['IBLOCK_ID']);
+    $this->arResult = $this->getData();
     $this->includeComponentTemplate();
     $this->endResultCache();
 }
 ```
+
+## Details
+
+- [Parameters file (.parameters.php)](./parameters.md)
+- [AJAX in components](./ajax.md)
+- [Complex components (SEF/detail pages)](./complex.md)
+- Full reference: `instructions/bitrix/components.md`
