@@ -1,0 +1,13 @@
+.env
+bitrix/
+upload/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
